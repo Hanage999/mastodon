@@ -1,4 +1,20 @@
 // Wallpapers of the Crazynewworld theme: name => image file in
-// crazynewworld/wallpapers/. None yet; the page shows the theme color's
-// background instead.
-$wallpapers: ();
+// crazynewworld/wallpapers/.
+//
+// To use your own wallpapers, change only these places:
+// 1. Put the images in crazynewworld/wallpapers/ (dark ones read best).
+// 2. List them below. The name goes into data-wallpaper and the user's
+//    setting; the first one is the fallback.
+// 3. List the same names, in the same order, under `wallpapers:` in the
+//    crazynewworld entry of config/themes.yml.
+// 4. Name them under `wallpapers:` in config/locales/crazynewworld.*.yml
+//    (otherwise the name itself is shown).
+// 5. Rebuild the assets (rails assets:precompile).
+// With no wallpapers at all, the page shows the theme color's background.
+$wallpapers: (
+  'blue': 'blue.jpg',
+  'green': 'green.jpg',
+  'sakura': 'sakura.jpg',
+  'shouwa': 'shouwa.jpg',
+  'tricolor': 'tricolor.jpg',
+);
