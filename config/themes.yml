@@ -16,3 +16,10 @@ crazynewworld:
     - cyan
   # Crazynewworld-specific keys (ignored by upstream code)
   color_scheme: dark
+  # Same names and order as styles/crazynewworld/_wallpapers.scss
+  wallpapers:
+    - blue
+    - green
+    - sakura
+    - shouwa
+    - tricolor
