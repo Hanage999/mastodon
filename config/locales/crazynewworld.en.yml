@@ -10,3 +10,5 @@ en:
         wallpaper: Default wallpaper
       defaults:
         setting_wallpaper: Wallpaper
+  themes:
+    crazynewworld: Crazynewworld

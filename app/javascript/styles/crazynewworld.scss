@@ -1,0 +1,41 @@
+// Crazynewworld theme: built on upstream's default theme
+// (styles/application.scss), dark only, made translucent over a wallpaper.
+// - Dark only: config/themes.yml sets `color_scheme: dark`, which
+//   ThemeHelper#color_scheme turns into data-color-scheme="dark" on <html>,
+//   whatever the visitor's system or saved "Mode" setting says.
+// - Wallpapers: listed in crazynewworld/_wallpapers.scss, which says how to
+//   use your own; ThemeHelper#wallpaper puts the user's choice in
+//   data-wallpaper on <html>.
+// - Theme colors: inherited from upstream (`colors:` in config/themes.yml).
+
+@use 'sass:list';
+@use 'sass:map';
+@use 'application';
+@use 'crazynewworld/translucent';
+@use 'crazynewworld/wallpapers';
+
+// The first wallpaper is the fallback. With none, the page background is the
+// theme color's own. The URLs are written in this entry file so that Vite
+// resolves them relative to it; only the selected wallpaper is downloaded.
+$names: map.keys(wallpapers.$wallpapers);
+
+html {
+  @if list.length($names) == 0 {
+    --cznw-wallpaper: linear-gradient(
+      var(--base-color-bg-desktop),
+      var(--base-color-bg-desktop)
+    );
+  } @else {
+    $file: map.get(wallpapers.$wallpapers, list.nth($names, 1));
+
+    --cznw-wallpaper: url('./crazynewworld/wallpapers/#{$file}');
+  }
+}
+
+@each $name, $file in wallpapers.$wallpapers {
+  @if list.index($names, $name) > 1 {
+    html[data-wallpaper='#{$name}'] {
+      --cznw-wallpaper: url('./crazynewworld/wallpapers/#{$file}');
+    }
+  }
+}
